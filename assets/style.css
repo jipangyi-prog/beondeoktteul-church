@@ -128,3 +128,12 @@ summary{cursor:pointer;font-weight:700;color:var(--dk);padding:.35rem 0;min-heig
 }
 @media print{.big-links{display:none!important}}
 @media print{.more{display:none!important}}
+.s-say{font-weight:700;margin:.8rem 0 .2rem}
+.s-h{font-size:1.15rem;margin:1rem 0 .3rem;color:var(--dk)}
+.s-key,.pk{display:block;font-weight:700;color:var(--dk);margin:.4rem 0}
+.s-key b,.pk b{background:var(--dk);color:#fff;border-radius:.4rem;padding:.05rem .45rem;margin-right:.4rem;font-size:.9rem}
+.pl{margin:.4rem 0;padding-left:1.2rem}
+.pa{display:block;margin:.5rem 0 0;padding:.5rem .7rem;background:#fff3cf;border-radius:.7rem;font-weight:700}
+.decision{background:var(--dk);color:#fff;border-radius:.9rem;padding:.8rem 1rem;margin:.9rem 0}
+.decision b{display:block;color:#FFE38A;margin-bottom:.3rem}
+.decision p{margin:.2rem 0;font-weight:700}
