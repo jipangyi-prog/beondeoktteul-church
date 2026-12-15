@@ -104,7 +104,8 @@ summary{cursor:pointer;font-weight:700;color:var(--dk);padding:.35rem 0;min-heig
 .big-link{display:flex;flex-direction:column;justify-content:center;min-height:4.4rem;padding:.6rem .8rem;border-radius:1rem;background:var(--gold);color:var(--dk);text-decoration:none;text-align:center;border-bottom:.3rem solid #c9921a}
 .big-link span{font-size:1.35rem;font-weight:700;line-height:1.25}
 .big-link small{font-size:.85rem}
-.big-link:last-child{background:var(--g);color:#fff;border-bottom-color:var(--dk)}
+.big-link.t-video,.big-link.t-news{background:var(--g);color:#fff;border-bottom-color:var(--dk)}
+.big-link.t-sermon{background:var(--lt2);color:var(--dk);border-bottom-color:var(--g)}
 .more{margin:0 0 .8rem}
 .more summary{background:var(--lt2);border-radius:.8rem;padding:.5rem .9rem;min-height:2.8rem;display:flex;align-items:center}
 .more .toc{margin-top:.5rem}
@@ -137,3 +138,109 @@ summary{cursor:pointer;font-weight:700;color:var(--dk);padding:.35rem 0;min-heig
 .decision{background:var(--dk);color:#fff;border-radius:.9rem;padding:.8rem 1rem;margin:.9rem 0}
 .decision b{display:block;color:#FFE38A;margin-bottom:.3rem}
 .decision p{margin:.2rem 0;font-weight:700}
+
+/* 12/13 고도화: 예배 묶음·일정표·영상·한눈에 보는 설교 */
+.hero-sub{font-weight:700;margin:.3rem 0 0}
+.hero-meta{margin:.1rem 0 .2rem;color:#e6efe9}
+.hero .btn{margin:.15rem .2rem .15rem 0}
+.order li.part{display:block;padding:.9rem 0 .2rem;border-bottom:2px solid var(--g)}
+.order li.part span{display:inline-block;background:var(--dk);color:#fff;border-radius:.5rem;padding:.05rem .7rem;font-size:.9rem;font-weight:700}
+.order li.part:first-child{padding-top:.2rem}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:6.6rem 1fr;gap:.6rem;padding:.5rem 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.sched .sd{color:#fff;background:var(--g);border-radius:.6rem;text-align:center;padding:.05rem .3rem;font-size:.95rem}
+.vids{display:grid;gap:1rem}
+.vid h3{margin:.2rem 0 .1rem}
+.vdesc{margin:.1rem 0 .4rem;color:var(--muted);font-size:.95rem}
+.vid video{display:block;width:100%;background:#000;border-radius:.9rem}
+.vid.wide video{aspect-ratio:16/9}
+.vid.portrait video{aspect-ratio:9/16;max-height:78vh;width:auto;max-width:100%;margin:0 auto}
+.strip img,.glance img{width:100%;height:auto;border-radius:.8rem;border:1px solid var(--line);background:#fff}
+.glance{margin:.7rem 0;border:2px solid var(--g);border-radius:.9rem;padding:.2rem .8rem .6rem;background:var(--lt)}
+.glance>summary{font-size:1.1rem;min-height:3rem;display:flex;align-items:center;gap:.5rem}
+.glance figure{margin:.4rem 0}
+@media (max-width:420px){ .sched li{grid-template-columns:5.4rem 1fr} .big-link span{font-size:1.2rem} }
+@media print{
+  #video,.hero .tools,.dock,.glance .tools{display:none!important}
+  .glance{display:none!important}
+  .sched .sd{background:none;color:#000;border:1px solid #000}
+  .order li.part span{background:none;color:#000;border:1px solid #000}
+}
+
+/* 인쇄: 한 장 가득 — 본문 구절 내용은 접고(표기만), 글자는 작게, 2쪽 안팎으로 */
+@media print{
+  :root{--fs:10.5pt}
+  body{line-height:1.5}
+  .vd .verse,.gather details,#bible,.strip,.glance,.pn,.size{display:none!important}
+  .vd summary .hint{display:none} .vd summary{font-weight:400;padding:0;min-height:0}
+  .card{padding:.5rem .6rem;margin:0 0 .5rem;border-radius:.4rem}
+  .card h2{font-size:1.1rem;margin-bottom:.3rem}
+  .order li{padding:.25rem 0} .order li.part{padding:.45rem 0 .1rem}
+  .points li{padding:.3rem 0} .practice,.decision{padding:.4rem .6rem;margin:.4rem 0}
+  .hero{padding:.5rem .7rem;margin:0 0 .5rem} .hero h1{font-size:1.5rem}
+  .site-foot{font-size:8pt}
+  .card{break-inside:auto} .points li,.gather,.order li,.sched li{break-inside:avoid} h2,h3{break-after:avoid}
+  .hero p,.hero-meta,.hero-sub{color:#000!important}
+}
+
+/* v2: 고정 구역 이동줄·접기·실천 체크·통독 */
+.top{position:static!important}
+.secnav{position:sticky;top:0;z-index:9;display:flex;gap:.35rem;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--warm);padding:.4rem .1rem;margin:0 0 .6rem;border-bottom:2px solid var(--line);scrollbar-width:thin}
+.secnav a{flex:0 0 auto;background:var(--lt2);color:var(--dk);text-decoration:none;padding:.3rem .85rem;border-radius:2rem;font-size:.92rem;min-height:2.5rem;display:inline-flex;align-items:center;white-space:nowrap}
+.secnav a.on{background:var(--g);color:#fff;font-weight:700}
+.card>h2{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.fold-btn{flex:0 0 auto;background:var(--lt2);color:var(--dk);border:0;border-radius:.6rem;font:inherit;font-size:.82rem;padding:.2rem .65rem;min-height:2.2rem;cursor:pointer}
+.card.closed>:not(h2){display:none}
+.checks{list-style:none;padding:0!important;margin:.4rem 0 0}
+.checks li{padding:.25rem 0}
+input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:var(--g);vertical-align:middle;margin:0 .5rem 0 0;flex:0 0 auto}
+.rnl{display:block;margin:.6rem 0 0;font-weight:700}
+.rnl textarea{display:block;width:100%;margin-top:.25rem;font:inherit;border:2px solid var(--line);border-radius:.7rem;padding:.4rem .6rem;background:#fff;color:var(--ink)}
+.rp{margin:.5rem 0}
+.rp-bar{height:.9rem;background:var(--lt2);border-radius:1rem;overflow:hidden}
+.rp-bar span{display:block;height:100%;width:0;background:var(--g);transition:width .25s}
+.rp-txt{margin:.2rem 0 0;font-size:.9rem;font-weight:700;color:var(--g)}
+.reading .rintro{color:var(--muted);font-weight:700;margin:.1rem 0 .4rem}
+.days{list-style:none;margin:0;padding:0}
+.days .day{padding:.55rem 0;border-bottom:1px dashed var(--line);display:grid;gap:.15rem}
+.days .day label{display:flex;align-items:center;gap:.1rem;cursor:pointer;min-height:2.8rem}
+.days .dd{display:inline-block;min-width:5.4rem;font-weight:700;color:var(--g)}
+.days .dt{font-weight:700}
+.days .dk,.days .dq{padding-left:1.9rem;display:block}
+.days .dq{color:var(--muted)}
+.days .rl{padding-left:1.9rem;font-size:.9rem}
+.days .day.today{background:#fff3cf;border-radius:.7rem;padding-left:.4rem;padding-right:.4rem}
+.days .day.done .dt{text-decoration:line-through;text-decoration-thickness:1px}
+.flow{list-style:none;margin:.3rem 0;padding:0;display:grid;gap:.5rem}
+.flow li{background:var(--lt);border-left:.3rem solid var(--g);border-radius:.8rem;padding:.5rem .8rem}
+.flow .fr{display:inline-block;background:var(--dk);color:#fff;border-radius:.5rem;padding:0 .5rem;margin-right:.4rem;font-size:.9rem}
+.flow .fn{font-weight:700}.flow .fd{display:block;color:var(--muted);font-size:.95rem}
+.reading-more{border:1px solid var(--line);border-radius:.9rem;padding:.2rem .8rem;margin:.5rem 0;background:#fff}
+.tw{overflow-x:auto;margin:.5rem 0}
+.rt{border-collapse:collapse;width:100%;font-size:.95rem}
+.rt th,.rt td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
+.rt th{background:var(--lt2);color:var(--dk)}
+.rt td:first-child{font-weight:700;color:var(--g);white-space:nowrap}
+.rq{margin:1rem 0 .2rem;font-size:1.05rem;color:var(--dk)}
+.rref,.rnote{color:var(--muted);font-size:.92rem;margin:.2rem 0}
+.rnote{background:var(--warnbg);border-radius:.6rem;padding:.35rem .6rem;color:var(--warn)}
+.rv{margin:.4rem 0;padding:.5rem .8rem;background:var(--lt);border-left:.3rem solid var(--g);border-radius:.7rem}
+.rv p{margin:0}.rv footer{color:var(--g);font-weight:700;font-size:.9rem}
+.confess{background:var(--dk);color:#fff;border-radius:.8rem;padding:.6rem .9rem;margin:.6rem 0 0;font-weight:700}
+.confess b{color:#FFE38A}
+.chap{border:1px solid var(--line);border-radius:.9rem;margin:.5rem 0;padding:.2rem .8rem;background:#fff}
+.chap>summary{font-size:1.08rem;min-height:3rem;display:flex;align-items:center;gap:.4rem}
+.chap .cn{color:var(--g)}
+.chap .cp h3{margin:1rem 0 .2rem;color:var(--g)}
+.theme{font-weight:700;margin:.3rem 0}
+.day-one{display:flex;align-items:center;font-weight:700;cursor:pointer;min-height:2.8rem}
+@media (max-width:420px){.days .dd{min-width:4.8rem}.rt{font-size:.88rem}.rt td:first-child{white-space:normal}}
+@media print{
+  .secnav,.fold-btn,.rp,.days .rl,.reading-more,.chap>summary .hint,textarea{display:none!important}
+  .card.closed>:not(h2){display:block!important}
+  .days .day.today{background:none}
+  .chap{border:0;padding:0;break-before:page} .chap>summary{font-size:1.15rem;list-style:none}
+  .reading .tools,.rnl{display:none!important}
+  .days .day label{min-height:0} input[type=checkbox]{width:.9rem;height:.9rem}
+  .rt th{background:none}.confess{background:none;color:#000;border:1px solid #000}.confess b{color:#000}
+}
