@@ -244,3 +244,24 @@ input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:var(--g);vertical-a
   .days .day label{min-height:0} input[type=checkbox]{width:.9rem;height:.9rem}
   .rt th{background:none}.confess{background:none;color:#000;border:1px solid #000}.confess b{color:#000}
 }
+
+/* ── 링크 공유: 큰 버튼 줄·주소 줄·주소 상자(복사 실패 때도 늘 보이는 마지막 수단) ── */
+[hidden]{display:none!important}
+.hero .tools .btn{min-height:3rem;padding:.6rem 1.05rem;margin:.2rem .25rem .2rem 0;line-height:1.3;font-size:1rem}
+.share-url{margin:.2rem 0 .4rem;font-size:.95rem;word-break:break-all;color:inherit}
+.share-url-text{font-weight:700;user-select:all;-webkit-user-select:all}
+.sharebox{position:fixed;inset:0;z-index:40;background:rgba(10,24,19,.72);display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}
+.sharebox-card{background:#fff;color:#14342A;border-radius:1rem;padding:1.1rem;width:100%;max-width:26rem;max-height:96vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.sharebox-card h2{margin:.1rem 0 .4rem;font-size:1.25rem}
+.sharebox-input{width:100%;font:inherit;font-size:1rem;padding:.7rem;border:2px solid var(--g);border-radius:.6rem;margin:.3rem 0;box-sizing:border-box;-webkit-user-select:text;user-select:text}
+.sharebox-card .btn{min-height:3rem}
+.sharebox-qr{text-align:center}
+.sharebox-qr .qr-svg{width:min(70vw,15rem);height:auto;display:block;margin:.4rem auto;border:1px solid #ccd}
+.sharebox-qr p{margin:.2rem 0;font-size:.9rem}
+@media print{.sharebox,.share-url{display:none!important}}
+@media (max-width:600px){
+  .hero p.share-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}
+  .hero p.share-tools .btn{margin:0;text-align:center;padding:.3rem .15rem}
+  .hero .tools .btn{min-height:2.75rem;padding:.3rem .5rem;margin:.1rem .14rem .1rem 0;font-size:.8rem}
+  .share-url{font-size:.7rem;margin:.05rem 0 .1rem;line-height:1.3}
+}

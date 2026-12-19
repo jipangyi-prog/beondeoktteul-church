@@ -11,25 +11,75 @@
     clearTimeout(toast.h); toast.h = setTimeout(function () { t.className = ''; }, 2200);
   }
 
-  function copyText(txt, okMsg) {
+  /* ── 복사·공유: 조용히 실패하지 않는다. 순서: 공유창 → 클립보드 → execCommand → 눈에 보이는 주소 상자 ── */
+  /* 공유 주소는 늘 정본 주소다. 쪽 안의 meta(bdt-share-url)가 있으면 그것, 없으면(예: 예전 index.html) 아래 고정 정본 주소.
+     location.href·origin 은 쓰지 않는다 — file:// 이나 시험용 주소가 공유되는 일이 없도록. */
+  var CANONICAL = 'https://jipangyi-prog.github.io/beondeoktteul-church/';
+  function pageUrl() {
+    var m = document.querySelector('meta[name="bdt-share-url"]'), u = m && m.getAttribute('content');
+    if (!u || !/^https?:\/\//.test(u)) u = CANONICAL;
+    return u.split('#')[0].split('?')[0];
+  }
+
+  function execCopy(txt) {
+    var ta = document.createElement('input'), ok = false;
+    ta.value = txt; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true');
+    ta.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px';
+    document.body.appendChild(ta);
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length); ok = !!document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  var boxFrom = null;
+  function showBox(txt, note, withQr, head) {
+    var box = document.getElementById('sharebox');
+    if (!box) { try { window.prompt('복사해 주세요', txt); } catch (e) {} return; }
+    var inp = document.getElementById('sharebox-input'), q = document.getElementById('sharebox-qr');
+    inp.value = txt; document.getElementById('sharebox-h').textContent = head || '주보 주소'; document.getElementById('sharebox-note').textContent = note;
+    if (q) q.hidden = !withQr;
+    boxFrom = document.activeElement; box.hidden = false;
+    try { inp.focus(); inp.select(); inp.setSelectionRange(0, txt.length); } catch (e) {}
+  }
+  function closeBox() {
+    var box = document.getElementById('sharebox'); if (box) box.hidden = true;
+    if (boxFrom && boxFrom.focus) { try { boxFrom.focus(); } catch (e) {} }
+  }
+
+  function copyText(txt, okMsg, withQr, head) {
     var done = function () { toast(okMsg); };
+    var manual = function () {
+      if (execCopy(txt)) { done(); return; }
+      toast('자동 복사가 안 됩니다. 나타난 주소를 눌러 복사해 주세요');
+      showBox(txt, '아래 글을 길게 눌러 ‘복사’ 해 주세요.', withQr, head);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(done, function () { window.prompt('복사해 주세요', txt); });
-    } else { window.prompt('복사해 주세요', txt); }
+      var p; try { p = navigator.clipboard.writeText(txt); } catch (e) { manual(); return; }
+      if (p && p.then) { p.then(done, manual); } else { manual(); }
+    } else { manual(); }
   }
 
   function share() {
-    var data = { title: document.title, url: location.href };
-    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
-    copyText(location.href, '주보 주소를 복사했습니다');
+    var url = pageUrl(), data = { title: document.title, url: url };
+    var fallback = function () { copyText(url, '주보 주소를 복사했습니다', true); };
+    if (navigator.share) {
+      var p; try { p = navigator.share(data); } catch (e) { fallback(); return; }
+      if (p && p.then) { p.then(function () {}, function (err) { if (err && err.name === 'AbortError') return; fallback(); }); } else { fallback(); }
+      return;
+    }
+    fallback();
   }
 
   function setAns(btn, on) { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
 
   var actions = {
     share: share,
+    'copy-link': function () { copyText(pageUrl(), '주보 주소를 복사했습니다', true); },
+    qr: function () { showBox(pageUrl(), '휴대폰 카메라로 QR 코드를 비추거나, 아래 주소를 복사해 보내세요.', true); },
+    'copy-box': function () { var v = document.getElementById('sharebox-input').value; copyText(v, '복사했습니다', false, document.getElementById('sharebox-h').textContent); },
+    'close-box': closeBox,
     print: function () { window.print(); },
-    copy: function (el) { copyText(el.getAttribute('data-copy'), '복사했습니다'); },
+    copy: function (el) { copyText(el.getAttribute('data-copy'), '복사했습니다', false, '복사할 내용'); },
     ans: function (el) { setAns(el, !el.classList.contains('on')); },
     'ans-all': function (el) {
       var on = el.getAttribute('aria-pressed') !== 'true';
@@ -128,7 +178,9 @@
   function openHash() { var h = location.hash && document.querySelector('details.chap' + location.hash.replace(/[^#A-Za-z0-9\-_]/g, '')); if (h) h.open = true; }
   window.addEventListener('hashchange', openHash); openHash();
 
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBox(); });
   document.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'sharebox') { closeBox(); return; }
     var el = e.target.closest('[data-action]');
     if (!el) return;
     var fn = actions[el.getAttribute('data-action')];
